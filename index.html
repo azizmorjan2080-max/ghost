@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ghost Prank</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body {
+    margin: 0;
+    background: black;
+    color: #00ff00;
+    font-family: "Courier New", monospace;
+    overflow: hidden;
+  }
+
+  #terminal {
+    padding: 15px;
+    font-size: 13px;
+    white-space: pre-line;
+  }
+
+  .center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    display: none;
+  }
+
+  .box {
+    border: 2px solid #00ff00;
+    padding: 25px;
+    margin-top: 15px;
+    box-shadow: 0 0 25px #00ff00;
+  }
+
+  h1 {
+    margin: 0 0 10px 0;
+    font-size: 32px;
+  }
+
+  .percent {
+    font-size: 36px;
+    margin-top: 10px;
+  }
+
+  .progress-container {
+    width: 90%;
+    height: 12px;
+    border: 1px solid #00ff00;
+    margin: 15px auto;
+  }
+
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #00ff00;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- المرحلة 1: النصوص + شريط تحميل -->
+<div id="stage1">
+  <div id="terminal"></div>
+  <div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+</div>
+
+<!-- المرحلة 2: عداد فقط -->
+<div class="center" id="stage2">
+  <div class="percent" id="counter">0%</div>
+</div>
+
+<!-- المرحلة 3: الرسالة النهائية -->
+<div class="center box" id="stage3">
+  <h1>I am ghost</h1>
+  <p>Hacking completed</p>
+  <div class="percent">100%</div>
+</div>
+
+<script>
+  const terminal = document.getElementById("terminal");
+  const progressBar = document.getElementById("progressBar");
+  const stage1 = document.getElementById("stage1");
+  const stage2 = document.getElementById("stage2");
+  const stage3 = document.getElementById("stage3");
+  const counter = document.getElementById("counter");
+
+  // المرحلة 1: نصوص سريعة
+  const logs = [
+    "Initializing system...",
+    "Loading modules...",
+    "Scanning memory...",
+    "Establishing connection...",
+    "Decrypting channels...",
+    "Final integrity check..."
+  ];
+
+  let i = 0;
+  function showLogs() {
+    if (i < logs.length) {
+      terminal.innerHTML += logs[i] + "\n";
+      i++;
+      // تحديث شريط التحميل تدريجيًا
+      progressBar.style.width = ((i/logs.length)*100) + "%";
+      setTimeout(showLogs, 150); // سريع
+    } else {
+      // بعد 1 ثانية انتقل للمرحلة 2
+      setTimeout(() => {
+        stage1.style.display = "none";
+        startCounter();
+      }, 200);
+    }
+  }
+
+  // المرحلة 2: عداد 0 → 100 خلال 1 ثانية
+  function startCounter() {
+    stage2.style.display = "block";
+    let percent = 0;
+    const interval = setInterval(() => {
+      percent++;
+      counter.textContent = percent + "%";
+      if (percent >= 100) {
+        clearInterval(interval);
+        // بعد ثانية انتقل للمرحلة 3
+        setTimeout(() => {
+          stage2.style.display = "none";
+          stage3.style.display = "block";
+        }, 1000);
+      }
+    }, 10); // 1 ثانية للوصول من 0→100
+  }
+
+  showLogs();
+</script>
+
+</body>
+</html>
